@@ -1,0 +1,171 @@
+/* 管理端：对齐 Element UI 2 经典视觉（项目使用 Vue3 + Element Plus） */
+:root {
+  /* Element UI 默认主色 */
+  --el-color-primary: #409eff;
+  --el-color-primary-light-3: #79bbff;
+  --el-color-primary-light-5: #a0cfff;
+  --el-color-primary-light-7: #c6e2ff;
+  --el-color-primary-light-8: #d9ecff;
+  --el-color-primary-light-9: #ecf5ff;
+  --el-color-primary-dark-2: #337ecc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  color: #303133;
+  background: #f0f2f5;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 避免 Message 落在带 transform 的祖先内导致固定定位异常 */
+.el-message,
+.el-message-box__message {
+  z-index: 4000 !important;
+}
+
+.el-message {
+  position: fixed !important;
+  left: 50% !important;
+  top: 20px !important;
+  transform: translateX(-50%) !important;
+  max-width: 90vw;
+  justify-content: center;
+}
+
+.cc-table {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.el-card {
+  --el-card-border-radius: 4px;
+  border: 1px solid #ebeef5;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+
+.el-form--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.el-form--inline .el-form-item {
+  margin-right: 0;
+  margin-bottom: 8px;
+}
+
+/* ========== Element Plus MessageBox：对齐 Element UI 2 弹框文档风格 ========== */
+.cc-message-box-modal {
+  background-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+.el-overlay.is-message-box {
+  z-index: 4001 !important;
+}
+
+.cc-message-box {
+  border-radius: 8px;
+  padding: 0;
+  border: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  max-width: min(420px, 92vw);
+}
+
+.cc-message-box .el-message-box__header {
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.cc-message-box .el-message-box__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  line-height: 1.4;
+}
+
+.cc-message-box .el-message-box__headerbtn {
+  top: 12px;
+  right: 16px;
+  font-size: 18px;
+}
+
+.cc-message-box .el-message-box__headerbtn .el-message-box__close {
+  color: #909399;
+}
+
+.cc-message-box .el-message-box__headerbtn:hover .el-message-box__close {
+  color: #409eff;
+}
+
+.cc-message-box .el-message-box__content {
+  padding: 20px;
+  color: #606266;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cc-message-box .el-message-box__message {
+  padding: 0;
+}
+
+.cc-message-box .el-message-box__input {
+  padding-top: 12px;
+}
+
+.cc-message-box .el-message-box__btns {
+  padding: 10px 20px 16px;
+  border-top: 1px solid #ebeef5;
+}
+
+.cc-message-box .el-message-box__btns .el-button {
+  min-width: 72px;
+}
+
+/* ========== el-dialog：与 MessageBox 一致的留白与标题区 ========== */
+.el-overlay-dialog {
+  z-index: 4000 !important;
+}
+
+.el-overlay-dialog .el-dialog {
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  padding: 0;
+}
+
+.el-overlay-dialog .el-dialog__header {
+  margin-right: 0;
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.el-overlay-dialog .el-dialog__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.el-overlay-dialog .el-dialog__headerbtn {
+  top: 12px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+}
+
+.el-overlay-dialog .el-dialog__body {
+  padding: 20px;
+  color: #606266;
+}
+
+.el-overlay-dialog .el-dialog__footer {
+  padding: 10px 20px 16px;
+  border-top: 1px solid #ebeef5;
+}

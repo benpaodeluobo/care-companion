@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carecompanion.mapper.BizOrderMapper">
+
+    <select id="countGroupByStatusForUser" resultType="java.util.HashMap">
+        SELECT status AS status, COUNT(*) AS cnt
+        FROM biz_order
+        WHERE user_id = #{userId}
+        GROUP BY status
+    </select>
+
+    <select id="countPendingReviewForUser" resultType="long">
+        SELECT COUNT(*)
+        FROM biz_order o
+        WHERE o.user_id = #{userId}
+          AND o.status = 5
+          AND NOT EXISTS (SELECT 1 FROM biz_review r WHERE r.order_id = o.id)
+    </select>
+
+    <select id="selectPendingReviewPage" resultType="com.carecompanion.entity.BizOrder">
+        SELECT o.*
+        FROM biz_order o
+        WHERE o.user_id = #{userId}
+          AND o.status = 5
+          AND NOT EXISTS (SELECT 1 FROM biz_review r WHERE r.order_id = o.id)
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="countGroupByServiceCity" resultType="java.util.HashMap">
+        SELECT IFNULL(NULLIF(TRIM(service_city), ''), '未填写') AS city,
+               COUNT(*)                                            AS cnt
+        FROM biz_order
+        GROUP BY IFNULL(NULLIF(TRIM(service_city), ''), '未填写')
+        ORDER BY cnt DESC
+        LIMIT 12
+    </select>
+
+    <select id="countDistinctOrderUsersSince" resultType="long">
+        SELECT COUNT(DISTINCT user_id)
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+    </select>
+
+    <select id="countCompletedOrdersByProvider" resultType="long">
+        SELECT COUNT(*)
+        FROM biz_order
+        WHERE provider_id = #{providerId}
+          AND status = 5
+    </select>
+
+    <select id="countRepeatOrderUsersSince" resultType="long">
+        SELECT COUNT(*) FROM (
+            SELECT user_id
+            FROM biz_order
+            WHERE create_time &gt;= #{since}
+              AND user_id IS NOT NULL
+            GROUP BY user_id
+            HAVING COUNT(*) &gt;= 2
+        ) t
+    </select>
+
+    <select id="countOrdersCreatedSince" resultType="long">
+        SELECT COUNT(*)
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+    </select>
+
+    <select id="countPaidOrdersSince" resultType="long">
+        SELECT COUNT(*)
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+          AND pay_status = 1
+    </select>
+
+    <select id="sumPaidAmountSince" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0)
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+          AND pay_status = 1
+    </select>
+
+    <select id="countGroupByStatusSince" resultType="java.util.HashMap">
+        SELECT status AS status, COUNT(*) AS cnt
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+        GROUP BY status
+    </select>
+
+    <select id="ordersVolumeByDaySince" resultType="java.util.HashMap">
+        SELECT DATE(create_time) AS dayLabel,
+               COUNT(*) AS orderCount,
+               SUM(CASE WHEN pay_status = 1 THEN 1 ELSE 0 END) AS paidCount,
+               COALESCE(SUM(CASE WHEN pay_status = 1 THEN pay_amount ELSE 0 END), 0) AS paidAmount
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+        GROUP BY DATE(create_time)
+        ORDER BY dayLabel
+    </select>
+
+    <select id="countGroupByServiceCitySince" resultType="java.util.HashMap">
+        SELECT IFNULL(NULLIF(TRIM(service_city), ''), '未填写') AS city,
+               COUNT(*) AS cnt
+        FROM biz_order
+        WHERE create_time &gt;= #{since}
+        GROUP BY IFNULL(NULLIF(TRIM(service_city), ''), '未填写')
+        ORDER BY cnt DESC
+        LIMIT 16
+    </select>
+</mapper>

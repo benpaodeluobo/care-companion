@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tabrow {{tab===0?'on':''}}" data-i="0" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===0?'/assets/tab-order-active.png':'/assets/tab-order.png'}}" mode="aspectFit" />
+      <text>收益明细</text>
+    </view>
+    <view class="tabrow {{tab===1?'on':''}}" data-i="1" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===1?'/assets/tab-work-active.png':'/assets/tab-work.png'}}" mode="aspectFit" />
+      <text>提现</text>
+    </view>
+  </view>
+  <block wx:if="{{tab===0}}">
+    <view class="balance-card">
+      <text class="balance-label">总收益</text>
+      <text class="balance-amount">¥{{totalAmount}}</text>
+    </view>
+    <view class="card line" wx:for="{{earns}}" wx:key="id">
+      <view>
+        <text class="t">订单分成</text>
+        <text class="p">{{item.createTime}}</text>
+      </view>
+      <text class="plus">+¥{{item.amount}}</text>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="balance-card">
+      <text class="balance-label">可提现余额</text>
+      <text class="balance-amount">¥{{balance}}</text>
+    </view>
+    <view class="card">
+      <input class="inp" placeholder="金额（最低10元）" type="digit" value="{{amt}}" bindinput="onAmt" />
+      <input class="inp" placeholder="户名" value="{{accName}}" bindinput="onName" />
+      <input class="inp" placeholder="账号" value="{{accNo}}" bindinput="onNo" />
+      <button class="btn btn-primary" bindtap="withdraw">提交申请</button>
+    </view>
+    <view class="subh">提现记录</view>
+    <view class="card line" wx:for="{{wds}}" wx:key="id">
+      <text class="t">¥{{item.amount}}</text>
+      <text class="p">{{item.status === 0 ? '待审' : item.status === 1 ? '已通过' : item.status === 2 ? '已拒绝' : item.status === 3 ? '已打款' : '已处理'}}</text>
+    </view>
+  </block>
+</view>

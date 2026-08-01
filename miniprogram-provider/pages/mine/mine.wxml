@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="profile-header">
+    <view class="avatar-area" bindtap="chooseAvatar">
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <text wx:else class="avatar-ph">{{namePh}}</text>
+      <view class="avatar-edit">
+        <text class="edit-text">编辑</text>
+      </view>
+    </view>
+    <view class="profile-info">
+      <text class="profile-name">{{realName}}</text>
+     
+      <text class="profile-cert">{{certText}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">个人信息</view>
+  <view class="card">
+    <view class="info-row">
+      <text class="info-label">姓名</text>
+      <input class="info-input" value="{{realName}}" placeholder="请输入姓名" bindinput="onRealName" />
+    </view>
+    <view class="info-row">
+      <text class="info-label">手机号</text>
+      <input class="info-input" type="number" value="{{phone}}" placeholder="请输入手机号" bindinput="onPhone" />
+    </view>
+    <view class="info-row">
+      <text class="info-label">邮箱</text>
+      <input class="info-input" value="{{email}}" placeholder="请输入邮箱" bindinput="onEmail" />
+    </view>
+    <button class="btn btn-primary" bindtap="saveProfile">保存信息</button>
+  </view>
+
+  <view class="section-title">实名认证</view>
+  <view class="card">
+    <view class="info-row">
+      <text class="info-label">认证状态</text>
+      <text class="info-val cert-{{certStatus}}">{{certText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{certStatus !== 1}}">
+      <text class="info-label">身份证号</text>
+      <input class="info-input" placeholder="请输入身份证号" value="{{idCard}}" bindinput="onId" />
+    </view>
+    <view class="photo-row" wx:if="{{certStatus !== 1}}">
+      <text class="photo-tip">认证凭证照片</text>
+      <view class="photo-upload-box" bindtap="chooseCertPhoto">
+        <image wx:if="{{certPhotoUrl}}" class="photo-preview" src="{{certPhotoUrl}}" mode="aspectFill" />
+        <text wx:else class="photo-placeholder">点击上传</text>
+      </view>
+    </view>
+    <button class="btn btn-primary" wx:if="{{certStatus !== 1}}" bindtap="submitCert">提交认证</button>
+  </view>
+
+  <view class="section-title">修改密码</view>
+  <view class="card">
+    <input class="inp" password placeholder="原密码" value="{{oldPwd}}" bindinput="onOld" />
+    <input class="inp" password placeholder="新密码" value="{{newPwd}}" bindinput="onNew" />
+    <input class="inp" password placeholder="确认新密码" value="{{newPwd2}}" bindinput="onNew2" />
+    <button class="btn light" bindtap="savePwd">更新密码</button>
+  </view>
+
+  <view class="card cell" bindtap="goReviews">查看评价 ›</view>
+  <view class="card cell" bindtap="showHelp">帮助与说明 ›</view>
+  <button class="logout" bindtap="logout">退出登录</button>
+</view>

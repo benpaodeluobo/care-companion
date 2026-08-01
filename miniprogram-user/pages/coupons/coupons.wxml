@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tabrow {{tab===0?'on':''}}" data-i="0" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===0?'/assets/tab-coupon-active.png':'/assets/tab-coupon.png'}}" mode="aspectFit" />
+      <text>抢券大厅</text>
+    </view>
+    <view class="tabrow {{tab===1?'on':''}}" data-i="1" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===1?'/assets/tab-mine-active.png':'/assets/tab-mine.png'}}" mode="aspectFit" />
+      <text>我的券</text>
+    </view>
+    <view class="tabrow {{tab===2?'on':''}}" data-i="2" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===2?'/assets/tab-order-active.png':'/assets/tab-order.png'}}" mode="aspectFit" />
+      <text>使用/核销</text>
+    </view>
+  </view>
+  <block wx:if="{{tab===0}}">
+    <view class="coup" wx:for="{{grabList}}" wx:key="id">
+      <view>
+        <text class="t">{{item.name}}</text>
+        <text class="p">剩 {{item.remainCount}} 张</text>
+      </view>
+      <button
+        class="mini {{item.disabled ? 'btn-gray' : 'btn-primary'}}"
+        size="mini"
+        data-id="{{item.id}}"
+        bindtap="grab"
+        disabled="{{item.disabled}}"
+      >{{item.btnText || '抢'}}</button>
+    </view>
+    <view class="foot" wx:if="{{loadingGrab}}">加载中…</view>
+    <view class="foot" wx:elif="{{grabFinished && grabList.length}}">没有更多了</view>
+    <view class="empty-hint" wx:elif="{{!grabList.length && !loadingGrab}}">暂无优惠券</view>
+  </block>
+  <block wx:elif="{{tab===1}}">
+    <view class="coup-mine" wx:for="{{mine}}" wx:for-item="x" wx:for-index="mi" wx:key="mi">
+      <view class="coup-info">
+        <view class="coup-header">
+          <text class="t">{{x.coupon.name}}</text>
+          <view class="status-tags">
+            <text class="used-tag" wx:if="{{x.isUsed}}">已使用</text>
+            <text class="expired-tag" wx:if="{{x.isExpired}}">已过期</text>
+          </view>
+        </view>
+        <text class="p">{{x.coupon.discountType === 1 ? '满减¥' + x.coupon.discountValue : '折扣' + (x.coupon.discountValue * 10) + '折'}}</text>
+        <text class="time-range">{{x.coupon.startTime}} ~ {{x.coupon.endTime}}</text>
+      </view>
+    </view>
+    <view class="foot" wx:if="{{loadingMine}}">加载中…</view>
+    <view class="foot" wx:elif="{{mineFinished && mine.length}}">没有更多了</view>
+    <view class="empty-hint" wx:elif="{{!mine.length && !loadingMine}}">暂无优惠券</view>
+  </block>
+  <block wx:else>
+    <view class="usage-hint">使用记录列表：展示优惠券在订单支付成功后的核销记录；点进单条可查看使用详情与关联订单。</view>
+    <view class="empty-hint" wx:if="{{!usageList.length && !loadingUsage}}">暂无核销记录</view>
+    <view
+      class="usage-card"
+      wx:for="{{usageList}}"
+      wx:key="ucId"
+      data-id="{{item.ucId}}"
+      bindtap="goUsageDetail"
+    >
+      <view class="usage-top">
+        <text class="usage-name">{{item.couponName}}</text>
+        <text class="usage-tag">{{item.verifyLabel}}</text>
+      </view>
+      <text class="usage-line">核销时间 {{item.usedTime}}</text>
+      <text class="usage-line" wx:if="{{item.orderNo}}">订单 {{item.orderNo}} · ¥{{item.payAmount}}</text>
+      <text class="usage-line muted" wx:else>订单信息暂无</text>
+      <text class="usage-more">查看详情 ›</text>
+    </view>
+    <view class="foot" wx:if="{{loadingUsage}}">加载中…</view>
+    <view class="foot" wx:elif="{{usageFinished && usageList.length}}">没有更多了</view>
+  </block>
+</view>

@@ -1,0 +1,14 @@
+.page { min-height: 100vh; }
+.tips {
+  padding: 16rpx 24rpx;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 24rpx;
+}
+.ops {
+  position: fixed;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: 24rpx;
+  z-index: 10;
+}

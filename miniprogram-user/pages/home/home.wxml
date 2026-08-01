@@ -1,0 +1,49 @@
+<view class="page">
+  <!-- 轮播图 -->
+  <swiper class="banner" indicator-dots autoplay circular indicator-color="rgba(255,255,255,.4)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="title">
+      <view class="banner-inner">
+        <text class="bn-title">{{item.title || '迎新服务季'}}</text>
+        <text class="bn-sub">{{item.content || '精彩活动，敬请期待'}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="sec">热门服务推荐</view>
+  <view class="grid">
+    <view class="cell" wx:for="{{displayTypes}}" wx:key="id" data-id="{{item.id}}" bindtap="goBook">
+      <image class="ci-img" src="{{item.coverFull}}" mode="aspectFill" />
+      <text class="cn">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 最新通知 -->
+  <view class="notice">
+    <text class="horn">📣</text>
+    <text class="nt">{{announceText}}</text>
+  </view>
+  
+  <view class="sec-row">
+    <text class="sec">服务</text>
+    <text class="all" bindtap="goBookQuick">查看全部</text>
+  </view>
+  <view class="rec-list">
+    <view class="rec-card" wx:for="{{recommends}}" wx:key="id" data-id="{{item.id}}" bindtap="goBook">
+      <image class="thumb" src="{{item.coverFull}}" mode="aspectFill" />
+      <view class="rec-body">
+        <text class="rn">{{item.name}}</text>
+        <text class="rd">{{item.subtitle || '专业服务'}}</text>
+        <view class="r-foot">
+          <text class="rp">{{item.price}}</text>
+          <view class="rb">预约</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="brief" wx:if="{{pendingPayCount > 0 || unusedCouponCount > 0}}">
+    <text wx:if="{{pendingPayCount > 0}}" class="brief-item warn" bindtap="goOrders">待支付订单 {{pendingPayCount}} 笔 ›
+    </text>
+    <text wx:if="{{unusedCouponCount > 0}}" class="brief-item" bindtap="goCoupons">可用优惠券 {{unusedCouponCount}} 张 ›
+    </text>
+  </view>
+</view>

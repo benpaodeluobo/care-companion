@@ -1,0 +1,13 @@
+.page { padding: 24rpx; padding-bottom: 48rpx; background: #f5f7fa; }
+.row { font-weight: 600; color: #334155; font-size: 28rpx; }
+.mt { margin-top: 28rpx; }
+.picker { padding: 20rpx; background: #f8fafc; border-radius: 10rpx; margin-top: 12rpx; font-size: 28rpx; color: #1e293b; }
+.inp { padding: 20rpx; background: #f8fafc; border-radius: 10rpx; margin-top: 12rpx; font-size: 28rpx; }
+.ta { width: 100%; min-height: 160rpx; margin-top: 12rpx; padding: 16rpx; background: #f8fafc; border-radius: 10rpx; box-sizing: border-box; font-size: 28rpx; }
+.sum { display: flex; justify-content: space-between; align-items: center; margin-top: 32rpx; font-size: 30rpx; }
+.price { font-size: 40rpx; font-weight: 700; color: #2b8a94; }
+.btn { margin-top: 32rpx; width: 100%; }
+.addon { margin-top: 12rpx; }
+.ad-row { display: flex; align-items: center; padding: 16rpx; background: #f8fafc; border-radius: 10rpx; margin-top: 12rpx; font-size: 28rpx; }
+.cb { margin-right: 16rpx; color: #2b8a94; }
+.ad-price { margin-left: auto; color: #2b8a94; font-weight: 600; }

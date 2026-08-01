@@ -1,0 +1,15 @@
+.page { padding: 24rpx; padding-bottom: 48rpx; background: #f5f7fa; }
+.card { background: #fff; border-radius: 16rpx; padding: 8rpx 24rpx 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04); }
+.line { display: flex; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid #f1f5f9; font-size: 28rpx; }
+.line.col { flex-direction: column; align-items: flex-start; }
+.k { color: #64748b; }
+.v { max-width: 420rpx; text-align: right; }
+.row { font-weight: 600; color: #334155; margin-top: 16rpx; }
+.ta { width: 100%; min-height: 160rpx; margin-top: 12rpx; padding: 16rpx; background: #f8fafc; border-radius: 12rpx; box-sizing: border-box; font-size: 28rpx; }
+.btn-light { margin-top: 16rpx; background: #f1f5f9; color: #334155; font-size: 28rpx; }
+.mt { margin-top: 12rpx; }
+.imgs { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 12rpx; }
+.img { width: 160rpx; height: 160rpx; border-radius: 12rpx; background: #f1f5f9; }
+.vid { width: 280rpx; height: 160rpx; border-radius: 12rpx; background: #0f172a; }
+.act { padding: 16rpx 0 32rpx; }
+.btn { width: 100%; }

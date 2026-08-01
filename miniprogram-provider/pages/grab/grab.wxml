@@ -1,0 +1,35 @@
+<view class="page">
+  <view wx:if="{{loading && !touched}}" class="state state-muted">加载中…</view>
+  <view wx:elif="{{errorMessage}}" class="state state-err">
+    <text class="state-text">{{errorMessage}}</text>
+    <button class="btn-retry" size="mini" bindtap="retryLoad">重试</button>
+  </view>
+  <view wx:elif="{{touched && list.length === 0 && !loading}}" class="state state-empty">
+    <text class="state-title">暂无待抢订单</text>
+    <text class="state-hint">下拉可刷新；有新单时会出现在此列表</text>
+  </view>
+
+  <view class="task-card" wx:for="{{list}}" wx:key="id">
+    <view class="card-main">
+      <view class="card-content">
+        <view class="card-header">
+          <text class="tag">{{item.serviceTypeName || '服务任务'}}</text>
+          <text class="title">{{item.hospitalName || '待处理任务'}}</text>
+        </view>
+        <view class="time-row">
+          <text class="time-label">预约时间</text>
+          <text class="time-value">{{item.serviceTime || '待确认'}}</text>
+        </view>
+        <text class="time-value">详细地址：{{item.serviceAddressDetail || '待补充'}}</text>
+        <text class="time-value" wx:if="{{item.remark}}">需求：{{item.remark}}</text>
+      </view>
+    </view>
+    <view class="card-footer">
+      <view class="price-row">
+        <text class="price-label">服务费用</text>
+        <text class="price-value">¥{{item.payAmount || '0.00'}}</text>
+      </view>
+      <button class="grab-btn" size="mini" data-id="{{item.id}}" bindtap="grab">立即抢单</button>
+    </view>
+  </view>
+</view>

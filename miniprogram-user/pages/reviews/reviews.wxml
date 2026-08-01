@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="stat-panel">
+    <text class="stat-title">评价统计</text>
+    <view class="stat-row">
+      <view class="stat-cell">
+        <text class="n">{{stats.pendingCount}}</text>
+        <text class="l">待评价</text>
+      </view>
+      <view class="stat-cell">
+        <text class="n">{{stats.submittedCount}}</text>
+        <text class="l">已评价</text>
+      </view>
+      <view class="stat-cell">
+        <text class="n">{{avgText}}</text>
+        <text class="l">平均分</text>
+      </view>
+    </view>
+    <view class="dist-block" wx:if="{{stats.submittedCount > 0}}">
+      <text class="dist-title">我的星级分布</text>
+      <view class="dist-row" wx:for="{{scoreBars}}" wx:key="star">
+        <text class="dist-lab">{{item.label}}</text>
+        <view class="dist-track">
+          <view class="dist-fill" style="width: {{item.pct}}" />
+        </view>
+        <text class="dist-cnt">{{item.cnt}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab===0?'on':''}}" data-i="0" bindtap="switchTab">
+      <text>待评价</text>
+      <text class="badge" wx:if="{{stats.pendingCount>0}}">{{stats.pendingCount}}</text>
+    </view>
+    <view class="tab {{tab===1?'on':''}}" data-i="1" bindtap="switchTab">
+      <text>评价记录</text>
+    </view>
+  </view>
+
+  <block wx:if="{{tab===0}}">
+    <view class="hint" wx:if="{{!pendingList.length && !loading}}">暂无待评价订单，完成服务后可在此评价</view>
+    <view class="card item" wx:for="{{pendingList}}" wx:key="id" data-id="{{item.id}}" bindtap="goOrder">
+      <text class="no">{{item.displayNo}}</text>
+      <text class="sub">已完成 · 去评价</text>
+      <text class="arr">›</text>
+    </view>
+    <view class="foot" wx:if="{{pendingFinished && pendingList.length}}">没有更多了</view>
+  </block>
+
+  <block wx:else>
+    <view class="hint" wx:if="{{!doneList.length && !loading}}">暂无评价记录</view>
+    <view class="card item rev" wx:for="{{doneList}}" wx:key="id" data-id="{{item.id}}" bindtap="goReviewDetail">
+      <view class="rev-top">
+        <text class="stars">{{item.starText}}</text>
+        <text class="time">{{item.createTime}}</text>
+      </view>
+      <text class="content">{{item.content || '（无文字）'}}</text>
+      <text class="meta" wx:if="{{item.orderNo}}">订单 {{item.orderNo}}</text>
+    </view>
+    <view class="foot" wx:if="{{doneFinished && doneList.length}}">没有更多了</view>
+  </block>
+</view>

@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{tab===0?'on':''}}" data-i="0" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===0?'/assets/tab-home-active.png':'/assets/tab-home.png'}}" mode="aspectFit" />
+      <text>常见问题</text>
+    </view>
+    <view class="tab {{tab===1?'on':''}}" data-i="1" bindtap="switchTab">
+      <image class="seg-ico" src="{{tab===1?'/assets/tab-order-active.png':'/assets/tab-order.png'}}" mode="aspectFit" />
+      <text>帮助文档</text>
+    </view>
+  </view>
+  <view wx:if="{{tab===0}}">
+    <view class="card item" wx:for="{{list}}" wx:key="id">
+      <text class="q">{{item.question}}</text>
+      <text class="a">{{item.answer}}</text>
+    </view>
+  </view>
+  <view wx:if="{{tab===1}}">
+    <view class="card doc" wx:for="{{helpList}}" wx:key="id">
+      <text class="doc-title">{{item.title}}</text>
+      <text class="doc-cat" wx:if="{{item.category}}">{{item.category}}</text>
+      <text class="doc-body">{{item.content}}</text>
+    </view>
+  </view>
+</view>

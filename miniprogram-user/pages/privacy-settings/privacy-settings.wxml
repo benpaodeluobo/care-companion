@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="intro card">
+    <text class="intro-t">个人信息与用途</text>
+    <text class="intro-p">为完成陪诊预约与订单服务，我们需要使用您的手机号、就诊城市/医院、联系人等信息，并在订单履约范围内向接单服务者展示必要信息。您可在「个人资料」中维护昵称等非敏感展示信息。</text>
+  </view>
+
+  <view class="group card">
+    <view class="sec-title">可选偏好</view>
+    <view class="cell row">
+      <view class="cell-main">
+        <text class="t">向服务者展示昵称</text>
+        <text class="d">这个按钮作用是向服务者展示昵称</text>
+      </view>
+      <switch checked="{{showNicknameToProvider}}" bindchange="onNick" color="#2b8a94" />
+    </view>
+    <view class="cell row">
+      <view class="cell-main">
+        <text class="t">体验优化与统计</text>
+        <text class="d">用于改进产品体验</text>
+      </view>
+      <switch checked="{{analyticsOk}}" bindchange="onAnalytics" color="#2b8a94" />
+    </view>
+  </view>
+
+  <view class="card links">
+    <view class="link" bindtap="showAgreement">用户服务协议摘要 ›</view>
+    <view class="link" bindtap="showPrivacyFull">隐私保护说明 ›</view>
+  </view>
+</view>

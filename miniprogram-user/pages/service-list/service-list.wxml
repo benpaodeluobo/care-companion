@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="hint" wx:if="{{loading}}">加载中…</view>
+  <view class="empty" wx:elif="{{!list.length}}">暂无服务项目</view>
+
+  <scroll-view wx:else scroll-y class="scroll" enhanced show-scrollbar="{{false}}">
+    <!-- 服务列表 -->
+    <view
+      class="card"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goBook"
+    >
+      <image class="cover" src="{{item.coverFull}}" mode="aspectFill" />
+      <view class="body">
+        <text class="name">{{item.name}}</text>
+        <text class="sub" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+        <view class="row">
+          <text class="price">¥{{item.priceText}}</text>
+          <text class="go">去预约 ›</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

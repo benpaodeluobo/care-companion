@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="tips">正在跳转支付宝沙箱，请在支付完成后返回小程序查看订单状态。</view>
+  <!-- 基础库 3.x：web-view 的 src 不能为空字符串，否则会报 src 类型非法 -->
+  <web-view wx:if="{{url}}" src="{{url}}" />
+  <view class="ops">
+    <button class="btn btn-primary" loading="{{checking}}" bindtap="confirmPaid">我已完成支付</button>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="group">
+    <view class="sec-title">通知偏好</view>
+    <view class="cell row">
+      <view class="cell-main">
+        <text class="t">订单与优惠提醒</text>
+        <text class="d">订单状态、支付结果、优惠券到期等</text>
+      </view>
+      <switch checked="{{notifyOrder}}" bindchange="onOrderNotify" color="#2b8a94" />
+    </view>
+    <view class="cell row">
+      <view class="cell-main">
+        <text class="t">活动与营销通知</text>
+        <text class="d">限时活动、新服务上线（仅本机记录，后续可对接订阅消息）</text>
+      </view>
+      <switch checked="{{notifyMarketing}}" bindchange="onMarketing" color="#2b8a94" />
+    </view>
+  </view>
+  <text class="foot-tip">以上开关仅保存在本机，用于产品内提示与后续对接微信订阅消息时的默认偏好；关闭不代表豁免订单履约所需的必要联络（如客服外呼）。</text>
+</view>

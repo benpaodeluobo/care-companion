@@ -1,0 +1,12 @@
+<view class="page">
+  <view class="empty" wx:if="{{!list.length}}">暂无评价</view>
+  <view class="card item" wx:for="{{list}}" wx:key="id">
+    <view class="meta-row">
+      <text class="meta">订单号 {{item.orderNo || ('#' + item.orderId)}}</text>
+      <text class="meta" wx:if="{{item.userNickname}}">用户 {{item.userNickname}}</text>
+    </view>
+    <text class="score">评分 {{item.score}} 星</text>
+    <text class="c">{{item.content || '用户未留言'}}</text>
+    <text class="time">{{item.createTime}}</text>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+function e(r){if(r==null||r==="")return"";const t=String(r).trim();if(/^https?:\/\//i.test(t))return t;const s=t.startsWith("/")?t:"/"+t;return s.startsWith("/files/"),s}function i(r){if(!r)return!1;const t=String(r).split("?")[0].toLowerCase();return/\.(mp4|mov|webm|m4v)$/.test(t)}export{i,e as r};

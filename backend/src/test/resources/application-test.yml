@@ -1,0 +1,22 @@
+# 集成测试（Testcontainers）专用；勿用于生产
+spring:
+  task:
+    scheduling:
+      enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+
+carecompanion:
+  rabbitmq-enabled: false
+  pay:
+    mock-enabled: true
+  xxl-job:
+    enabled: false
+  mail:
+    fixed-code: "123456"
+
+logging:
+  level:
+    com.carecompanion: info
+    org.testcontainers: info

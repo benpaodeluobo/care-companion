@@ -1,0 +1,69 @@
+<view class="wrap">
+  <view class="hero">
+    <text class="logo">师</text>
+    <text class="h1">陪诊师工作台</text>
+    <text class="sub">接单 · 服务 · 收益</text>
+  </view>
+  
+  <view class="card form">
+    <view class="switch-row">
+      <view class="switch-item {{!registerMode ? 'on' : ''}}" data-mode="login" bindtap="switchView">登录</view>
+      <view class="switch-item {{registerMode ? 'on' : ''}}" data-mode="register" bindtap="switchView">注册</view>
+    </view>
+
+    <!-- 登录表单 -->
+    <block wx:if="{{!registerMode}}">
+      <input class="inp" type="number" maxlength="11" placeholder="手机号" value="{{phone}}" bindinput="onPhone" />
+      <block wx:if="{{!codeMode}}">
+        <input class="inp" password placeholder="密码" value="{{password}}" bindinput="onPwd" />
+      </block>
+      <block wx:else>
+        <input class="inp" placeholder="登录邮箱" value="{{loginEmail}}" bindinput="onLoginEmail" />
+        <view class="code-row">
+          <input class="inp flex1" placeholder="邮箱收到的验证码" value="{{code}}" bindinput="onCode" />
+          <button class="send" size="mini" loading="{{sending}}" bindtap="sendCode">获取验证码</button>
+        </view>
+        <text class="mail-tip">验证码发至该登录邮箱</text>
+      </block>
+      <button class="btn btn-primary" bindtap="go">{{codeMode ? '验证码登录' : '登录'}}</button>
+      <button class="btn ghost" bindtap="toggleMode">{{codeMode ? '改用密码登录' : '验证码登录'}}</button>
+      <button class="btn link" bindtap="openReset">忘记密码</button>
+    </block>
+    
+    <!-- 注册表单 -->
+    <block wx:else>
+      <input class="inp" type="number" maxlength="11" placeholder="手机号" value="{{phone}}" bindinput="onPhone" />
+      <input class="inp" password placeholder="设置密码" value="{{password}}" bindinput="onPwd" />
+      <input class="inp" placeholder="邮箱（注册用，唯一）" value="{{email}}" bindinput="onEmail" />
+      <view class="code-row">
+        <input class="inp flex1" placeholder="注册邮箱验证码" value="{{regCode}}" bindinput="onRegCode" />
+        <button class="send" size="mini" bindtap="sendRegisterCode">发注册码</button>
+      </view>
+      <input class="inp" placeholder="真实姓名" value="{{realName}}" bindinput="onRealName" />
+      <checkbox-group class="agree-row" bindchange="onAgreeChange">
+        <label class="agree-label">
+          <checkbox value="1" checked="{{agreed}}" color="#2b8a94" />
+          <text class="agree-txt">我已阅读并同意《服务者入驻协议》</text>
+        </label>
+      </checkbox-group>
+      <button class="btn btn-primary thin" bindtap="reg">注册</button>
+    </block>
+  </view>
+  
+  <text class="hint">收不到邮件时，请稍候重试或检查垃圾箱、邮箱是否填写正确</text>
+</view>
+
+<view class="mask" wx:if="{{showReset}}" catchtouchmove="noop">
+  <view class="dlg">
+    <text class="dt">重置密码</text>
+    <text class="dlg-sub">验证码发至该账号绑定邮箱</text>
+    <input class="inp" placeholder="注册邮箱" value="{{resetEmail}}" bindinput="onRe" />
+    <button class="btn light sm-reset" size="mini" bindtap="sendResetCode">发送验证码到邮箱</button>
+    <input class="inp" placeholder="邮箱收到的验证码" value="{{resetCode}}" bindinput="onRc" />
+    <input class="inp" password placeholder="新密码" value="{{resetPwd}}" bindinput="onRw" />
+    <view class="dbtns">
+      <button class="btn light sm" bindtap="closeReset">取消</button>
+      <button class="btn btn-primary sm" bindtap="doReset">确定</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+<wxs module="o" src="./orders.wxs" />
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="l"
+      wx:for-index="idx"
+      class="tabrow {{tabIndex === idx ? 'on' : ''}}"
+      data-i="{{idx}}"
+      bindtap="pickTab"
+    >
+      <image
+        class="seg-ico"
+        src="{{tabIndex === idx ? '/assets/tab-order-active.png' : '/assets/tab-order.png'}}"
+        mode="aspectFit"
+      />
+      <text>{{item.l}}</text>
+    </view>
+  </view>
+  <view class="empty-hint" wx:if="{{!loading && !list.length}}">暂无订单</view>
+  <view class="card item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="toprow">
+      <text class="amt">¥{{item.payAmount}}</text>
+      <text class="st">{{o.lab(item.status)}}</text>
+    </view>
+    <text class="hosp">{{item.hospitalName}}</text>
+  </view>
+</view>

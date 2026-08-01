@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="card">
+    <text class="label">头像</text>
+    <view class="av-row">
+      <image wx:if="{{avatarUrl}}" class="av-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <text wx:else class="av-ph">{{nickPh}}</text>
+      <button class="btn sm" size="mini" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">微信头像</button>
+      <button class="btn sm light" size="mini" bindtap="pickAvatar">相册/拍照</button>
+    </view>
+  </view>
+  <view class="card">
+    <text class="label">个人信息</text>
+    <input class="inp" value="{{nickname}}" placeholder="昵称" bindinput="onNick" />
+    <input class="inp" value="{{phone}}" placeholder="手机号" bindinput="onPhone" />
+    <input class="inp" value="{{email}}" placeholder="邮箱" bindinput="onEmail" />
+    <button class="btn btn-primary" bindtap="saveProfile">保存修改</button>
+  </view>
+  <view class="card">
+    <text class="label">修改密码</text>
+    <input class="inp" password placeholder="原密码" value="{{oldPwd}}" bindinput="onOld" />
+    <input class="inp" password placeholder="新密码" value="{{newPwd}}" bindinput="onNew" />
+    <input class="inp" password placeholder="确认新密码" value="{{newPwd2}}" bindinput="onNew2" />
+    <button class="btn light" bindtap="savePwd">更新密码</button>
+  </view>
+</view>

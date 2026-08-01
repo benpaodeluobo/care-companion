@@ -1,0 +1,19 @@
+.page { padding: 24rpx; min-height: 100vh; background: #f5f7fa; padding-bottom: 48rpx; }
+.tag {
+  display: inline-block; padding: 6rpx 16rpx; border-radius: 6rpx;
+  background: #e8f4f5; color: #2b8a94; font-size: 24rpx; font-weight: 500; margin-bottom: 20rpx;
+}
+.card {
+  background: #fff; border-radius: 16rpx; padding: 28rpx; margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.h { display: block; font-size: 24rpx; color: #94a3b8; margin-bottom: 16rpx; }
+.name { display: block; font-size: 34rpx; font-weight: 600; color: #1e293b; margin-bottom: 20rpx; }
+.desc { font-size: 28rpx; color: #475569; line-height: 1.6; }
+.line { display: flex; justify-content: space-between; padding: 14rpx 0; border-bottom: 1rpx solid #f1f5f9; font-size: 28rpx; }
+.line:last-of-type { border-bottom: none; }
+.k { color: #64748b; flex-shrink: 0; margin-right: 16rpx; }
+.v { color: #1e293b; text-align: right; word-break: break-all; }
+.link-btn { margin-top: 20rpx; color: #2b8a94; border: 1rpx solid #b2d8db; background: #fff; }
+.empty-order .muted { font-size: 26rpx; color: #94a3b8; }
+.loading { padding: 120rpx; text-align: center; color: #94a3b8; }

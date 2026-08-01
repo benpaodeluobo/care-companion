@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="card">
+    <view class="row">服务名称</view>
+    <view class="picker">{{types[0] ? types[0].name : '未找到服务'}}</view>
+    <view class="row mt">服务城市</view>
+    <input class="inp" placeholder="如：北京市、上海市" value="{{serviceCity}}" bindinput="onCity" />
+    <view class="row mt">详细地址（选填）</view>
+    <input class="inp" placeholder="院区、门牌等" value="{{serviceAddress}}" bindinput="onAddr" />
+    <view class="row mt">医院</view>
+    <input class="inp" placeholder="就诊医院" value="{{hospital}}" bindinput="onH" />
+    <view class="row mt">联系电话</view>
+    <input class="inp" type="number" maxlength="11" placeholder="11位手机号" value="{{contact}}" bindinput="onC" />
+    <view class="row mt">服务日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDate">
+      <view class="picker">{{date || '请选择日期'}}</view>
+    </picker>
+    <view class="row mt">服务时间</view>
+    <picker mode="time" value="{{time}}" bindchange="onTime">
+      <view class="picker">{{time}}</view>
+    </picker>
+    <view class="row mt">优惠券</view>
+    <!-- 优惠券选择器 -->
+    <picker mode="selector" range="{{couponRange}}" value="{{couponIndex}}" bindchange="onPickCoupon">
+      <view class="picker">{{couponRange[couponIndex]}}</view>
+    </picker>
+
+    <view class="row mt" wx:if="{{addons.length}}">加购服务（可选）</view>
+    <view class="addon" wx:for="{{addons}}" wx:key="id">
+      <label class="ad-row" data-id="{{item.id}}" bindtap="toggleAddon">
+        <text class="cb">{{selectedAddonMap[item.id] ? '☑' : '☐'}}</text>
+        <text>{{item.name}}</text>
+        <text class="ad-price">+¥{{item.extraPrice}}</text>
+      </label>
+    </view>
+    <view class="row mt">需求说明</view>
+    <textarea class="ta" placeholder="科室、特殊需求" value="{{remark}}" bindinput="onR" />
+    <view class="sum">
+      <text>应付</text>
+      <text class="price">¥{{payAmount}}</text>
+    </view>
+    <button class="btn btn-primary" bindtap="submit">提交订单</button>
+  </view>
+</view>

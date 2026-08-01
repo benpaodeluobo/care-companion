@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.carecompanion.mapper.BizProviderMapper">
+<!--陪诊师ID、真名、手机号、等级、服务订单数量、平均评价、评价数量、总收益-->
+  <select id="selectPerformancePage" resultType="com.carecompanion.dto.ProviderPerformanceRow">
+    SELECT p.id AS providerId,
+           p.real_name AS realName,
+           p.phone AS phone,
+           p.level AS level,
+           (SELECT COUNT(*) FROM biz_order o WHERE o.provider_id = p.id AND o.status = 5) AS completedOrders,
+           (SELECT AVG(r.score) FROM biz_review r WHERE r.provider_id = p.id) AS avgScore,
+           (SELECT COUNT(*) FROM biz_review r WHERE r.provider_id = p.id) AS reviewCount,
+           IFNULL(p.total_earning, 0) AS totalEarning
+    FROM biz_provider p
+    ORDER BY level DESC, avgScore DESC
+  </select>
+</mapper>

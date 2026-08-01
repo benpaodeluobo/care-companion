@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/coupons/coupons",
+    "pages/orders/orders",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/pay-web/pay-web",
+    "pages/service-list/service-list",
+    "pages/book/book",
+    "pages/order-detail/order-detail",
+    "pages/faq/faq",
+    "pages/profile/profile",
+    "pages/refunds/refunds",
+    "pages/reviews/reviews",
+    "pages/review-detail/review-detail",
+    "pages/settings/settings",
+    "pages/message-settings/message-settings",
+    "pages/privacy-settings/privacy-settings",
+    "pages/about/about",
+    "pages/coupon-usage-detail/coupon-usage-detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "陪诊帮 · 用户端",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f9fa"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#64748b",
+    "selectedColor": "#2b8a94",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/coupons/coupons",
+        "text": "领券中心",
+        "iconPath": "assets/tab-coupon.png",
+        "selectedIconPath": "assets/tab-coupon-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "assets/tab-order.png",
+        "selectedIconPath": "assets/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

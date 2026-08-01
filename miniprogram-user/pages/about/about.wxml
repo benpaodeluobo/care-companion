@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="hero">
+    <text class="name">陪诊帮</text>
+    <text class="sub">用户端小程序</text>
+  </view>
+  <view class="card">
+    <text class="p">陪诊帮致力于为用户提供便捷的陪诊预约、订单跟踪、在线支付与售后支持。具体服务项目、收费标准及免责条款以平台公告与订单约定为准。</text>
+    <text class="p">如您有任何建议或投诉，可通过「设置中心 — 联系客服」与我们沟通。</text>
+  </view>
+  <text class="ver">开发者 夏政杰</text>
+</view>

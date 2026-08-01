@@ -1,0 +1,35 @@
+<wxs src="./utils.wxs" module="m" />
+<view class="page" wx:if="{{d}}">
+  <view class="card">
+    <view class="line"><text class="k">状态</text><text class="v">{{d.statusLabel}}</text></view>
+    <view class="line" wx:if="{{d.order.status === 6 && d.order.cancelReason}}">
+      <text class="k">取消说明</text><text class="v">{{d.order.cancelReason}}</text>
+    </view>
+    <view class="line" wx:if="{{d.order.serviceCity}}"><text class="k">城市</text><text class="v">{{d.order.serviceCity}}</text></view>
+    <view class="line"><text class="k">医院</text><text class="v">{{d.order.hospitalName}}</text></view>
+    <view class="line" wx:if="{{d.user}}"><text class="k">用户手机</text><text class="v">{{d.user.phone}}</text></view>
+    <view class="line"><text class="k">需求</text><text class="v">{{d.order.remark}}</text></view>
+    <view class="line col" wx:if="{{proofPaths.length}}">
+      <text class="k">服务凭证</text>
+      <view class="imgs">
+        <block wx:for="{{proofPaths}}" wx:key="*this">
+          <video wx:if="{{m.isVideo(item)}}" class="vid" src="{{item}}" controls show-center-play-btn />
+          <image wx:else class="img" src="{{item}}" mode="aspectFill" />
+        </block>
+      </view>
+    </view>
+  </view>
+  <view class="card" wx:if="{{d.order.status === 3 || d.order.status === 4}}">
+    <view class="row">服务过程备注</view>
+    <textarea class="ta" placeholder="记录服务情况（用户端可见摘要）" value="{{note}}" bindinput="onNote" />
+    <button class="btn btn-light" bindtap="saveNote">保存备注</button>
+    <button class="btn btn-light mt" bindtap="uploadProof">上传凭证照片</button>
+
+  </view>
+  <view class="act" wx:if="{{d.order.status === 3}}">
+    <button class="btn btn-primary" bindtap="start">开始服务</button>
+  </view>
+  <view class="act" wx:if="{{d.order.status === 4}}">
+    <button class="btn btn-primary" bindtap="done">完成服务</button>
+  </view>
+</view>

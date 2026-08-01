@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="empty" wx:if="{{!list.length && loaded}}">暂无退款记录</view>
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="row"><text class="no">{{item.orderNoText}}</text><text class="st">{{item.statusLabel}}</text></view>
+    <text class="amt">¥{{item.amountStr}}</text>
+    <text class="reason" wx:if="{{item.reason}}">原因：{{item.reason}}</text>
+    <text class="remark" wx:if="{{item.auditRemark}}">备注：{{item.auditRemark}}</text>
+    <text class="time">{{item.timeText}}</text>
+  </view>
+</view>

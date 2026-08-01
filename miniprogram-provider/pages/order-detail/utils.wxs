@@ -1,0 +1,9 @@
+function isVideo(u) {
+  if (!u || typeof u !== 'string') return false
+  var base = u.split('?')[0]
+  var dot = base.lastIndexOf('.')
+  if (dot < 0) return false
+  var ext = base.substring(dot).toLowerCase()
+  return ext === '.mp4' || ext === '.mov' || ext === '.webm' || ext === '.m4v'
+}
+module.exports.isVideo = isVideo

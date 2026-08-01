@@ -1,0 +1,18 @@
+<view class="tab-wrap">
+  <view class="tab-item {{selected===0?'on':''}}" data-index="0" data-path="/pages/home/home" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected===0?'/assets/tab-home-active.png':'/assets/tab-home.png'}}" mode="aspectFit" />
+    <text class="tab-label">首页</text>
+  </view>
+  <view class="tab-item {{selected===1?'on':''}}" data-index="1" data-path="/pages/coupons/coupons" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected===1?'/assets/tab-coupon-active.png':'/assets/tab-coupon.png'}}" mode="aspectFit" />
+    <text class="tab-label">领券中心</text>
+  </view>
+  <view class="tab-item {{selected===2?'on':''}}" data-index="2" data-path="/pages/orders/orders" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected===2?'/assets/tab-order-active.png':'/assets/tab-order.png'}}" mode="aspectFit" />
+    <text class="tab-label">订单</text>
+  </view>
+  <view class="tab-item {{selected===3?'on':''}}" data-index="3" data-path="/pages/mine/mine" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected===3?'/assets/tab-mine-active.png':'/assets/tab-mine.png'}}" mode="aspectFit" />
+    <text class="tab-label">我的</text>
+  </view>
+</view>

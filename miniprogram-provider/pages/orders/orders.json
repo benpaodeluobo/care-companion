@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "订单 · 服务者端",
+  "onReachBottomDistance": 80,
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

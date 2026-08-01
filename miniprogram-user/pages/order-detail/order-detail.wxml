@@ -1,0 +1,143 @@
+<wxs src="./utils.wxs" module="m" />
+
+<!--
+  订单详情页 
+   status 
+    0=待支付  1=待抢单  2=派单中  3=待服务
+    4=服务中  5=已完成  6=已取消  7=退款中
+
+  payStatus: 0=未支付  1=已支付  2=已退款
+
+  各状态显示对照:
+    status=0, payStatus=0 → 支付按钮 + 取消按钮
+    status=1/2/3, payStatus=1 → 申请退款按钮
+    status=3/4/5 → 服务记录卡片 (陪诊师备注+凭证)
+    status=5, payStatus=1 → 评价按钮 (未评价时)
+    status=6 → 取消说明，无操作按钮
+    payStatus=2 → 已退款标签
+-->
+
+<view class="page" wx:if="{{data}}">
+
+  <!-- 1、商品信息卡片-->
+  <view class="card">
+    <view class="line"><text class="k">订单号</text><text class="v">{{data.order.orderNo}}</text></view>
+    <view class="line"><text class="k">状态</text><text class="v">{{statusText}}</text></view>
+    <!-- status=6 已取消时，显示取消原因 -->
+    <view class="line" wx:if="{{data.order.status === 6 && data.order.cancelReason}}">
+      <text class="k">取消说明</text><text class="v multiline">{{data.order.cancelReason}}</text>
+    </view>
+    <view class="line"><text class="k">实付</text><text class="v price">¥{{data.order.payAmount}}</text></view>
+    <!-- payStatus=2 已退款时，显示退款标识 -->
+    <view class="line" wx:if="{{data.order.payStatus === 2}}"><text class="k">支付/退款</text><text class="v">已退款</text></view>
+    <view class="line"><text class="k">医院</text><text class="v">{{data.order.hospitalName}}</text></view>
+    <view class="line"><text class="k">服务时间</text><text class="v">{{data.order.serviceTime}}</text></view>
+    <!-- 订单被抢/指派后，data.provider 有值 → 显示陪诊师姓名和电话 -->
+    <view class="line" wx:if="{{data.provider}}">
+      <text class="k">陪诊师</text>
+      <text class="v">{{data.provider.realName}} {{data.provider.phone}}</text>
+    </view>
+    <!-- 用户已完成评价时 data.review 存在 → 展示评价内容与星级 -->
+    <block wx:if="{{data.review}}">
+      <view class="line">
+        <text class="k">评价关联</text>
+        <text class="v">订单 {{data.review.orderNo || data.order.orderNo}}<text wx:if="{{data.provider}}"> · {{data.provider.realName || '陪诊师'}}</text></text>
+      </view>
+      <view class="line review-line">
+        <text class="k">我的评价</text>
+        <view class="star-row small">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{data.review.score >= item ? 'on' : ''}}">★</text>
+        </view>
+      </view>
+      <view class="line" wx:if="{{data.review.content}}"><text class="k">评价内容</text><text class="v multiline">{{data.review.content}}</text></view>
+    </block>
+  </view>
+
+  <!-- 2、服务记录卡片status=待服务、服务中、已完成 -->
+
+
+  <!--展示陪诊师上传的过程备注和凭证图片-->
+  <view class="card trace-card" wx:if="{{showServiceTrace}}">
+    <view class="trace-title">服务记录</view>
+    <view class="trace-sub">由陪诊师在服务过程中更新，下拉可刷新</view>
+    <!-- 有备注文字 → 显示 -->
+    <view class="trace-block" wx:if="{{progressNote}}">
+      <text class="trace-label">过程备注</text>
+      <text class="trace-note">{{progressNote}}</text>
+    </view>
+    <!-- 有凭证图 → 显示 -->
+    <view class="trace-block" wx:if="{{proofMedia.length}}">
+      <text class="trace-label">服务凭证</text>
+      <view class="media-grid">
+        <block wx:for="{{proofMedia}}" wx:key="*this">
+          <video wx:if="{{item && m.isVideo(item)}}" class="media-vid" src="{{item}}" controls show-center-play-btn="{{true}}" />
+          <image wx:elif="{{item}}" class="media-img" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImg" />
+        </block>
+      </view>
+    </view>
+    <!-- 既无备注也无凭证 → 空状态 -->
+    <view class="trace-empty" wx:if="{{!progressNote && !proofMedia.length}}">
+      暂无备注与凭证，服务进行中或完成后将由陪诊师补充
+    </view>
+  </view>
+
+  <!--3、操作按钮区-->
+
+
+
+  <!--status=0 (待支付)  payStatus≠2 (未退款) 时：显示支付宝支付(沙箱) 支付说明 取消订单-->
+  <view class="actions" wx:if="{{data.order.status === 0 && data.order.payStatus !== 2}}">
+    <button class="btn btn-primary" wx:if="{{channel.alipayEnabled}}" bindtap="alipayPay">支付宝支付（沙箱）</button>
+    <button class="btn ghost" wx:if="{{channel.alipayEnabled}}" bindtap="tipAlipay">支付说明</button>
+    <button class="btn btn-primary" wx:if="{{channel.mockEnabled && !channel.alipayEnabled}}" bindtap="mockPay">模拟支付（演示）</button>
+    <button class="btn light" bindtap="cancel">取消订单</button>
+  </view>
+<!-- 订单已支付状态 payStatus= 已支付 status 待抢单/派单中/待服务 显示 申请退款-->
+  <view class="actions" wx:if="{{data.order.payStatus === 1 && (data.order.status === 1 || data.order.status === 2 || data.order.status === 3)}}">
+  <!-- 打开弹窗 -->
+    <button class="btn warn" bindtap="openRefund">申请退款</button>
+  </view>
+  <!--status=5 已完成 且未评价时：显示 评价服务-->
+  <view class="actions" wx:if="{{data.order.status === 5 && !data.reviewed}}">
+    <button class="btn btn-primary" bindtap="openRev">评价服务</button>
+  </view>
+</view>
+
+
+
+
+<!-- "评价服务" 评价弹窗-->
+<view class="mask" wx:if="{{showRev}}" catchtouchmove="noop">
+  <view class="dlg">
+    <text class="dlg-title">服务评价</text>
+    <text class="dlg-hint">点击星星为本次服务打分</text>
+    <view class="star-row large">
+      <text
+        wx:for="{{[1,2,3,4,5]}}"
+        wx:key="*this"
+        class="star {{score >= item ? 'on' : ''}}"
+        data-n="{{item}}"
+        bindtap="onStar"
+      >★</text>
+    </view>
+    <text class="score-tip">{{score}} 分</text>
+    <textarea class="ta" placeholder="想说的话（选填）" value="{{revContent}}" bindinput="onRevContent" />
+    <view class="dlg-actions">
+      <view class="dlg-btn dlg-btn-cancel" bindtap="closeRev">取消</view>
+      <view class="dlg-btn dlg-btn-submit" bindtap="submitRev">提交评价</view>
+    </view>
+  </view>
+</view>
+
+<!-- "申请退款" 退款弹窗-->
+<view class="mask" wx:if="{{showRefund}}" catchtouchmove="noop">
+  <view class="dlg">
+    <text class="dlg-title">提交退款申请</text>
+    <text class="dlg-hint">请填写退款原因（必填）</text>
+    <textarea class="ta" placeholder="请输入退款原因" value="{{refundReason}}" bindinput="onRefundReason" />
+    <view class="dlg-actions">
+      <view class="dlg-btn dlg-btn-cancel" bindtap="closeRefund">取消</view>
+      <view class="dlg-btn dlg-btn-submit" bindtap="submitRefund">确定</view>
+    </view>
+  </view>
+</view>

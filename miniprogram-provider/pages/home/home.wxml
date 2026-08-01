@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="head">
+    <view class="row">
+      <view>
+        <text class="hello">你好，{{realName}}</text>
+        <view class="badges">
+          <text class="lv">{{levelText}}</text>
+          <text class="score">奔赴生活的同时，记得多留一点温柔给自己</text>
+        </view>
+      </view>
+
+    </view>
+    <view class="metrics">
+      <view class="m-card m-main">
+        <text class="m-title">今日预计收入</text>
+        <text class="m-value">¥ {{today}}</text>
+       
+      </view>
+      <view class="m-card">
+        <text class="m-title m-title-gray">累计完成任务</text>
+        <text class="m-value m-value-dark">{{todayOrders}} 笔</text>
+        
+      </view>
+    </view>
+  </view>
+
+  <view class="auto">
+    <view>
+      <text class="auto-title">⚡ 开启自动接单</text>
+      <text class="auto-sub">系统将为您匹配附近的跑腿任务</text>
+    </view>
+    <view class="sw {{autoGrab ? 'on' : ''}}" bindtap="toggleAutoGrab">
+      <view class="dot"></view>
+    </view>
+  </view>
+
+  <view class="quick">
+    <button class="q-btn" bindtap="goGrab">任务大厅</button>
+    <button class="q-btn light" bindtap="goOrders">我的订单</button>
+    <button class="q-btn light" bindtap="goEarn">我的收入</button>
+    <button class="q-btn light" bindtap="goMine">个人资料</button>
+  </view>
+
+  <view class="sec-row">
+    <text class="sec">可接任务列表 ({{tasks.length}})</text>
+    <!-- <text class="more" bindtap="goGrab">筛选</text> -->
+  </view>
+  <view wx:if="{{tasks.length===0}}" class="empty">暂时没有可接任务，稍后下拉刷新</view>
+  <view wx:for="{{tasks}}" wx:key="id" class="task-card">
+    <view class="card-main">
+      <view class="card-content">
+        <view class="card-header">
+          <text class="tag">{{item.serviceTypeName || '服务任务'}}</text>
+          <text class="title">{{item.hospitalName || '待处理任务'}}</text>
+        </view>
+        <view class="time-row">
+          <text class="time-value">预约时间</text>
+          <text class="time-value">{{item.serviceTime || '待确认'}}</text>
+        </view>
+        <text class="address">详细地址：{{item.serviceAddressDetail || '待补充'}}</text>
+        <text class="time-value" wx:if="{{item.remark}}">需求：{{item.remark}}</text>
+      </view>
+    </view>
+    <view class="card-footer">
+      <view class="price-row">
+        <text class="price-label">服务费用</text>
+        <text class="price-value">¥{{item.payAmount || '0.00'}}</text>
+      </view>
+      <button class="grab-btn" size="mini" data-id="{{item.id}}" bindtap="grabOrder">立即抢单</button>
+    </view>
+  </view>
+  <view class="warn" wx:if="{{cert !== 1}}">尚未通过认证时无法抢单，请在「我的」提交资料并等待平台审核。</view>
+</view>
